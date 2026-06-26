@@ -1,4 +1,5 @@
-﻿using System;
+﻿using lux_iot;
+using System;
 using System.IO.Ports;
 using System.Threading;
 
@@ -7,10 +8,11 @@ class Program
     // Define the serial port component
     static SerialPort _serialPort;
     // Control variable to run or stop the loop
-    static bool _isRunning = true;
+    static bool _isRunning = true;    
 
     static void Main()
     {
+        //public LdrSensor ldr = new LdrSensor();
         // Set port name, baud rate, and standard settings
         _serialPort = new SerialPort("COM3", 115200, Parity.None, 8, StopBits.One);
         // Set the end of line character for reading strings
@@ -81,6 +83,9 @@ class Program
 
     private static void ProcessFrame(string frame)
     {
+        //create a static instance of the LdrSensor class
+        LdrSensor light_sensor = new LdrSensor(fixedResistor: 10000.0, adcResolution: 4095);
+
         try
         {
             // Remove control characters and clean the text
@@ -110,8 +115,11 @@ class Program
             // Compare calculated text with received text ignore case
             if (calculatedHex.Equals(receivedHex, StringComparison.OrdinalIgnoreCase))
             {
+                
+                //calculate the resistance using the sensor object
+                double ldr_resistance = light_sensor.CalculateResistance(int.Parse(dataPayload));
                 // Print data when the checksum is correct
-                Console.WriteLine($"Valid Data: {dataPayload} (Checksum Match: {calculatedHex})");
+                Console.WriteLine($"Valid Data: {ldr_resistance} (Checksum Match: {calculatedHex})");
             }
             else
             {

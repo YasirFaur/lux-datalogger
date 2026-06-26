@@ -33,3 +33,4 @@ D:\lux project\Desktop-CSharp\CSharp\lux_iot\obj\Debug\net10.0\refint\lux_iot.dl
 D:\lux project\Desktop-CSharp\CSharp\lux_iot\obj\Debug\net10.0\lux_iot.pdb
 D:\lux project\Desktop-CSharp\CSharp\lux_iot\obj\Debug\net10.0\lux_iot.genruntimeconfig.cache
 D:\lux project\Desktop-CSharp\CSharp\lux_iot\obj\Debug\net10.0\ref\lux_iot.dll
+D:\lux project\Desktop-CSharp\CSharp\lux_iot\obj\Debug\net10.0\lux_iot.sourcelink.json

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("lux_iot")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d50205d8fec3937f004b5eacf61a3f57cc140fe9")]
 [assembly: System.Reflection.AssemblyProductAttribute("lux_iot")]
 [assembly: System.Reflection.AssemblyTitleAttribute("lux_iot")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
