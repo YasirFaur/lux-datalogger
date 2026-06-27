@@ -89,21 +89,21 @@ class Program
         try
         {
             // Remove control characters and clean the text
-            string cleanFrame = frame.Replace("\x02", "").Replace("\x03", "").Trim();
+            string clean_frame = frame.Replace("\x02", "").Replace("\x03", "").Trim();
             // Split data and checksum values by comma
-            string[] parts = cleanFrame.Split(',');
+            string[] parts = clean_frame.Split(',');
             // Stop if the data frame is incomplete
             if (parts.Length < 2) return;
 
             // Get the first part as sensor data
-            string dataPayload = parts[0];
+            string data_payload = parts[0];
             // Get the second part as hex checksum
             string receivedHex = parts[1];
 
             // Initialize variable to calculate checksum
             byte calculatedChecksum = 0;
             // Loop through each character of data payload
-            foreach (char c in dataPayload)
+            foreach (char c in data_payload)
             {
                 // Apply XOR math logic on each byte
                 calculatedChecksum ^= (byte)c;
@@ -117,9 +117,10 @@ class Program
             {
                 
                 //calculate the resistance using the sensor object
-                double ldr_resistance = light_sensor.CalculateResistance(int.Parse(dataPayload));
+                double ldr_resistance = light_sensor.CalculateResistance(int.Parse(data_payload));
+
                 // Print data when the checksum is correct
-                Console.WriteLine($"Valid Data: {ldr_resistance} (Checksum Match: {calculatedHex})");
+                Console.WriteLine(ldr_resistance + "," + data_payload);
             }
             else
             {

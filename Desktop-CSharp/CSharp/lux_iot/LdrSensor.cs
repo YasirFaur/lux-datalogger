@@ -22,18 +22,15 @@ namespace lux_iot
         }
 
         // Calculate the real LDR resistance from ADC input.
-        public double CalculateResistance(int adcValue)
+        public double CalculateResistance(int adc_value)
         {
-            // Avoid division by zero if ADC is 0.
-            if (adcValue <= 0) return double.MaxValue;
+            // If ADC is 0, set it to 1 to avoid division by zero and get max measurable resistance.
+            if (adc_value <= 0) adc_value = 1;
 
-            // Return 0 Ohm if ADC is at maximum value.
-            if (adcValue >= AdcResolution) return 0.0;
+            if (adc_value >= AdcResolution) return 0;
 
-            // Use the voltage divider formula to get resistance.
-            double resistance =  FixedResistor * (((double)AdcResolution / adcValue) - 1.0);
+            double resistance = FixedResistor * (((double)AdcResolution / adc_value) - 1.0);
 
-            //cast the double to int and return the value
             return (int)resistance;
         }
     }
