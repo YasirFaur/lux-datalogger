@@ -8,10 +8,19 @@ class Program
     // Define the serial port component
     static SerialPort _serialPort;
     // Control variable to run or stop the loop
-    static bool _isRunning = true;    
-
+    static bool _isRunning = true;
+    
     static void Main()
     {
+        // Call the authentication system from our security manager class
+        if (!SecurityManager.AuthenticateUser())
+        {
+            // If authentication fails or attempts run out, display message
+            Console.WriteLine("Access Denied. Closing program...");
+            // Exit the Main function to prevent the code from continuing
+            return;
+        }
+
         //public LdrSensor ldr = new LdrSensor();
         // Set port name, baud rate, and standard settings
         _serialPort = new SerialPort("COM3", 115200, Parity.None, 8, StopBits.One);
@@ -84,7 +93,7 @@ class Program
     private static void ProcessFrame(string frame)
     {
         //create a static instance of the LdrSensor class
-        LdrSensor light_sensor = new LdrSensor(fixedResistor: 10000.0, adcResolution: 4095);
+        LdrSensor light_sensor = new LdrSensor(fixed_resistor: 50000.0, adcResolution: 4095);
 
         try
         {
@@ -120,7 +129,7 @@ class Program
                 double ldr_resistance = light_sensor.CalculateResistance(int.Parse(data_payload));
 
                 // Print data when the checksum is correct
-                Console.WriteLine(ldr_resistance + "," + data_payload);
+                Console.WriteLine($"{(int)ldr_resistance:D8}" + "," + data_payload);
             }
             else
             {
@@ -132,5 +141,5 @@ class Program
         {
             // Fail silently if packet parsing fails
         }
-    }
+    }        
 }

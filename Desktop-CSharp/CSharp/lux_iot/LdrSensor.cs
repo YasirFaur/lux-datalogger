@@ -13,10 +13,10 @@ namespace lux_iot
         public int AdcResolution { get; private set; }
 
         // Constructor to set configuration with default values.
-        public LdrSensor(double fixedResistor = 10000.0, int adcResolution = 4095)
+        public LdrSensor(double fixed_resistor = 50000.0, int adcResolution = 4095)
         {
             // Save the fixed resistor value.
-            FixedResistor = fixedResistor;
+            FixedResistor = fixed_resistor;
             // Save the ADC resolution value.
             AdcResolution = adcResolution;
         }
@@ -24,12 +24,11 @@ namespace lux_iot
         // Calculate the real LDR resistance from ADC input.
         public double CalculateResistance(int adc_value)
         {
-            // If ADC is 0, set it to 1 to avoid division by zero and get max measurable resistance.
             if (adc_value <= 0) adc_value = 1;
-
             if (adc_value >= AdcResolution) return 0;
 
-            double resistance = FixedResistor * (((double)AdcResolution / adc_value) - 1.0);
+            // Correct equation for: LDR to 3.3V, FixedResistor to GND
+            double resistance = FixedResistor * ((double)AdcResolution / adc_value - 1.0);
 
             return (int)resistance;
         }
